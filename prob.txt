@@ -1,0 +1,186 @@
+# Backend Developer – Technical Assignment
+
+**Task:** Google Calendar Integration with Two-Way Synchronization  
+**Submission Timeline:** 2 Days (48 Hours)
+
+## 1. Objective
+
+Develop a backend application using FastAPI that integrates with Google Calendar and maintains automatic two-way synchronization between Google Calendar and a PostgreSQL database.
+
+Any event created, updated, or deleted through the REST API should be reflected in both Google Calendar and the database. Similarly, changes made directly in Google Calendar should automatically synchronize with the database.
+
+## 2. Mandatory Technology Stack
+
+- Python
+- FastAPI
+- PostgreSQL
+- SQLAlchemy ORM
+- Alembic for database migrations
+- Pydantic for request and response models
+- Google Calendar API
+- OAuth 2.0
+
+Candidates are free to choose additional supporting libraries.
+
+## 3. Functional Requirements
+
+### A. Event Management
+
+Develop REST APIs to perform the following operations:
+
+- Create an event.
+- Retrieve a specific event.
+- Retrieve all events.
+- Update an existing event.
+- Delete an event.
+
+Each event should support the following fields:
+
+- Event title
+- Description
+- Start date and time
+- End date and time
+- Time zone
+- Location (optional)
+- Recurrence configuration (optional)
+
+### B. Recurring Events
+
+The application should support the following recurrence patterns:
+
+- Daily
+- Weekly
+- Monthly
+- Custom repetition intervals
+- Recurrence end date
+- Fixed number of occurrences
+
+Recurring events must be visible as actual recurring events in Google Calendar rather than separately created independent events.
+
+The application must support updating and deleting an entire recurring event series.
+
+### C. Two-Way Synchronization
+
+**REST API → Google Calendar and Database**
+
+- Creating an event should save it in both PostgreSQL and Google Calendar.
+- Updating an event should update both systems.
+- Deleting an event should reflect the deletion in both systems.
+- Recurring events should follow the same synchronization behavior.
+
+**Google Calendar → Database**
+
+- Events created directly in Google Calendar should automatically appear in PostgreSQL.
+- Events updated directly in Google Calendar should update the corresponding database records.
+- Events deleted directly from Google Calendar should be removed or marked as deleted in the database.
+- Changes to recurring event series should also be synchronized.
+
+Synchronization must happen automatically without manually triggering any REST API.
+
+The candidate is responsible for choosing and implementing an appropriate synchronization mechanism.
+
+## 4. Database and Migration Requirements
+
+- PostgreSQL must be used as the primary database.
+- All database tables must be defined using SQLAlchemy ORM models.
+- Alembic must be configured to support automatic migration generation from ORM model changes.
+- Database migrations must be version-controlled.
+- Existing migrations must be applied automatically during the documented application setup or startup process.
+- Manual table creation or database schema modification must not be required.
+- Appropriate primary keys, foreign keys, indexes, and unique constraints must be implemented where applicable.
+- Maintain a mapping between local event IDs and Google Calendar event IDs.
+- Handle database transactions and rollbacks appropriately.
+- Prevent duplicate records during synchronization.
+- Existing data must be preserved during schema upgrades.
+
+## 5. Expected REST APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/events` | Create a normal or recurring event |
+| GET | `/events` | Retrieve all events |
+| GET | `/events/{id}` | Retrieve a specific event |
+| PATCH | `/events/{id}` | Update an event |
+| DELETE | `/events/{id}` | Delete an event |
+
+Additional endpoints may be implemented as required.
+
+## 6. Technical Requirements
+
+- Follow a clean and modular project structure.
+- Maintain separate database, request, and response models.
+- Use asynchronous programming wherever appropriate.
+- Avoid blocking operations within asynchronous endpoints.
+- Implement proper database session management.
+- Implement request validation and exception handling.
+- Return appropriate HTTP status codes.
+- Handle Google Calendar API failures and synchronization inconsistencies.
+- Handle OAuth access token expiration.
+- Prevent synchronization loops and duplicate events.
+- Store credentials and sensitive configuration securely using environment variables.
+- Implement meaningful application logging.
+
+## 7. Acceptance Test Scenarios
+
+| Test Scenario | Expected Result |
+|---|---|
+| Create an event through REST API | Event appears in PostgreSQL and Google Calendar |
+| Create a recurring event | Actual recurring series appears in Google Calendar |
+| Update an event through API | Both systems are updated |
+| Delete an event through API | Both systems reflect the deletion |
+| Create an event directly in Google Calendar | Event automatically appears in PostgreSQL |
+| Update an event directly in Google Calendar | Database record is automatically updated |
+| Delete an event directly in Google Calendar | Database reflects the deletion |
+| Modify a recurring series | Both systems reflect the changes |
+| Process the same synchronization data multiple times | No duplicate records |
+| Google Calendar API failure | Application handles the failure gracefully |
+| Start application with an empty database | Database schema is created through migrations |
+| Modify an ORM model | Alembic can generate the corresponding migration |
+| Apply a new migration | Schema is updated without unnecessary data loss |
+| Restart the application | Existing events and synchronization functionality remain intact |
+
+## 8. Bonus Features (Optional)
+
+- Update or delete an individual occurrence of a recurring event.
+- Docker and Docker Compose setup.
+- Automated unit and integration tests.
+- Retry mechanism for failed synchronization.
+- Support for multiple Google Calendar accounts.
+- Conflict resolution for simultaneous updates.
+- Event filtering and pagination.
+
+## 9. Submission Requirements
+
+- GitHub repository containing the complete source code.
+- README with installation and execution instructions.
+- Google Calendar OAuth setup instructions.
+- SQLAlchemy database models.
+- Alembic configuration and migration files.
+- Database schema and architecture explanation.
+- Explanation of the synchronization mechanism and expected synchronization delay.
+- Swagger documentation or Postman collection.
+- `.env.example` file without actual credentials.
+- Known limitations and assumptions.
+- Please attach a demonstration video showcasing your completed task.
+
+## 10. Evaluation Criteria
+
+| Criteria | Weightage |
+|---|---:|
+| Two-way synchronization | 25% |
+| Google Calendar integration | 15% |
+| Recurring event management | 15% |
+| PostgreSQL, ORM models and migrations | 15% |
+| REST API design | 10% |
+| Error handling and reliability | 10% |
+| Code quality and architecture | 5% |
+| Documentation | 5% |
+| **Total** | **100%** |
+
+## 11. Important Instructions
+
+- The assignment must be completed within 48 hours.
+- No frontend development is required.
+- All mandatory requirements must be functional and demonstrable.
+- Candidates must be able to explain their architecture, implementation decisions, database design, synchronization strategy, and code during the technical discussion.
+- Please ensure that you write the code yourself rather than relying on AI-generated code. We will review the code line by line to assess your understanding. Any use of AI-generated code without proper understanding may result in cancellation of the next interview round.
