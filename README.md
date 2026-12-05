@@ -391,7 +391,3 @@ The suite uses an in-memory SQLite database and a fake Google client, covering:
   calendars may require tuning `maxResults`/lookback.
 
 ---
-
-## 14. Demo
-
-> Add the demonstration video link here before submitting.
